@@ -19,7 +19,7 @@ jobs:
           - 2.15.x
     steps:
       - name: Checkout code
-        uses: actions/checkout@v1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build ${{ matrix.version }} images
         run: |
           cd ./${{ matrix.version }}/tests && ./build-images.sh
@@ -44,7 +44,7 @@ jobs:
           # - 2025
     steps:
       - name: Checkout code
-        uses: actions/checkout@v1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build images
         shell: powershell
         run: |
