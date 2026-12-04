@@ -4,7 +4,7 @@ set -ex
 ver=(NATS_SERVER 2.14.11-RC.2)
 
 images=(
-	"nats:${ver[1]}-alpine3.22"
+	"nats:${ver[1]}-alpine3.25"
 	"nats:${ver[1]}-scratch"
 )
 
