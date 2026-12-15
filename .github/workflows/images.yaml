@@ -340,10 +340,10 @@ jobs:
       - name: Alpine
         uses: docker/build-push-action@v6
         with:
-          context: ./2.14.x/alpine3.22/
+          context: ./2.14.x/alpine3.25/
           platforms: ${{ env.LINUX_ARCHS }}
           push: true
-          tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.22
+          tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.25
           provenance: mode=max
 
       - name: Scratch
@@ -356,7 +356,7 @@ jobs:
           tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-scratch
           provenance: mode=max
           build-args: |
-            BASE_IMAGE=${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.22
+            BASE_IMAGE=${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.25
 
   windows-2_14:
     name: Test Windows Server LTSC ${{ matrix.ltsc }} (${{ matrix.version }})
@@ -439,10 +439,10 @@ jobs:
       - name: Alpine
         uses: docker/build-push-action@v6
         with:
-          context: ./2.15.x/alpine3.22/
+          context: ./2.15.x/alpine3.25/
           platforms: ${{ env.LINUX_ARCHS }}
           push: true
-          tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.22
+          tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.25
           provenance: mode=max
 
       - name: Scratch
@@ -455,7 +455,7 @@ jobs:
           tags: ${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-scratch
           provenance: mode=max
           build-args: |
-            BASE_IMAGE=${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.22
+            BASE_IMAGE=${{ env.IMAGE_NAME }}:${{ steps.ref.outputs.TAG }}-alpine3.25
 
   windows-2_15:
     name: Test Windows Server LTSC ${{ matrix.ltsc }} (${{ matrix.version }})
