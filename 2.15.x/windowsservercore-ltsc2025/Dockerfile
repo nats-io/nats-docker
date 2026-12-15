@@ -4,7 +4,7 @@ FROM mcr.microsoft.com/windows/servercore:ltsc2025
 SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop';"]
 
 ENV NATS_DOCKERIZED 1
-ENV NATS_SERVER 2.15.4-RC.2
+ENV NATS_SERVER 2.15.4
 
 LABEL org.opencontainers.image.title="NATS Server" \
       org.opencontainers.image.description="NATS is an open-source, high-performance, cloud native messaging system." \
@@ -16,7 +16,7 @@ LABEL org.opencontainers.image.title="NATS Server" \
       org.opencontainers.image.version="${NATS_SERVER}"
 
 ENV NATS_SERVER_DOWNLOAD https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-windows-amd64.zip
-ENV NATS_SERVER_SHASUM 4e67821a47129fb423187ef0b9d8f6dc4e72dc53c20e0202356ca1d966d79b52
+ENV NATS_SERVER_SHASUM 77775b4a249eaceb3c582c3332cd8861ad0588fbdfaef07107cacb8ab601530e
 
 RUN Set-PSDebug -Trace 2
 
