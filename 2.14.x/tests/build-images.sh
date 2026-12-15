@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -ex
 
-ver=(NATS_SERVER 2.14.11-RC.2)
+ver=(NATS_SERVER 2.14.11)
 
 (
 	cd "../alpine3.25"

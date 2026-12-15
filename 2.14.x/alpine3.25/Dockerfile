@@ -1,6 +1,6 @@
 FROM alpine:3.25
 
-ENV NATS_SERVER 2.14.11-RC.2
+ENV NATS_SERVER 2.14.11
 
 LABEL org.opencontainers.image.title="NATS Server" \
       org.opencontainers.image.description="NATS is an open-source, high-performance, cloud native messaging system." \
@@ -14,14 +14,14 @@ LABEL org.opencontainers.image.title="NATS Server" \
 RUN set -eux; \
     apkArch="$(apk --print-arch)"; \
     case "$apkArch" in \
-    aarch64) natsArch='arm64'; sha256='5431dce12cb26e5adf0d620026a21f51812e5bf35b1d7feee711aa333a3800e1' ;; \
-    armhf) natsArch='arm6'; sha256='257c81c13fb1bc0f0858e4eb05f7e0a36a2c3073ebf5c7862aee92d9c88ed33e' ;; \
-    armv7) natsArch='arm7'; sha256='afddeffa955db34b0a2528afc2b91f18d0050a943f8cb8640c2f41f58b2c8420' ;; \
-    x86_64) natsArch='amd64'; sha256='b53f71fe9f725ffec077b6f00cde904ebdef4f86dc80d925dcb37fa8d77db56f' ;; \
-    x86) natsArch='386'; sha256='d1be9f84e3d90bda51a7e543955b505b603e70050be2c1c655522b2bee0703fd' ;; \
-    s390x) natsArch='s390x'; sha256='52e4e1805c6703b0b512cfb99d2d21ccaf3419abb9961327a15c11116896f74b' ;; \
-    ppc64le) natsArch='ppc64le'; sha256='ef0f348b2da929e00614d017bce99132a94a027f85a7e99adf22569cd197da82' ;; \
-    loong64) natsArch='loong64'; sha256='29264e69b9e6cc9674579710bde51f1f3e905cc287d046d8e622b38c90727163' ;; \
+    aarch64) natsArch='arm64'; sha256='c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087' ;; \
+    armhf) natsArch='arm6'; sha256='9a3f8ce69486d7bcfb5c686382e3c9264b6854dc66a365813ec0acbcda0f5e84' ;; \
+    armv7) natsArch='arm7'; sha256='2f83a902e7710bdc31359c5d948c7644a7bbdf612e0bc726f180b20c35b0e611' ;; \
+    x86_64) natsArch='amd64'; sha256='8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883' ;; \
+    x86) natsArch='386'; sha256='ce11d8c004c4ff1708925deef46c26a02ca110bd514431a4c040d6f84f7482ec' ;; \
+    s390x) natsArch='s390x'; sha256='c7cc0112aa7ca1f09d8613cab74a216458c82c80bb6a26163efaf40343682de4' ;; \
+    ppc64le) natsArch='ppc64le'; sha256='3f37147c8f72b77ca803c03b5c4a5bb0adf92f2329404f04b0161bb7da0249eb' ;; \
+    loong64) natsArch='loong64'; sha256='c251283b8a0660f18b10959086adef67dfd0daa4f7643e785467d29aea923c00' ;; \
     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;; \
     esac; \
     \
